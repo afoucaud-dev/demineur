@@ -12,6 +12,9 @@ void InitializeCell(Cell* p)
 	p->descover = false;
 	p->flag = false;
 	p->mine = false;
+	p->perso = false;
+	p->xperso = 1;
+	p->yperso = 1;
 	p->MinesAdj = 0;
 }
 
@@ -47,3 +50,8 @@ void PutMineAdj(Cell** p, int CountMine, int rowMax, int colMax, int row, int co
 		CountMine--;
 	}
 }
+
+//void ManageHero(Cell** p, xperso, yperso)
+//{
+//
+//}

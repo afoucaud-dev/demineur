@@ -89,6 +89,10 @@ char DisplayCell(Grid* g, const Cell* cell)
 			std::cout << RED;
 			return '*';
 		}
+	if (cell->perso)
+	{
+		return 'H';
+	}
 
 	return ' ';
 }

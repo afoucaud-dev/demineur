@@ -2,6 +2,7 @@
 #include "Cell.h"
 #include "Grid.h"
 #include <ctime>
+#include<conio.h>
 
 
 
@@ -51,10 +52,69 @@ void Difficulty(Grid* g)
 }
 
 
-void PlayGame(Grid* g)
+//void Move(Grid* g, Cell* c)
+//{
+//	int move = _getch();
+//	int posx = c->xperso;
+//	int posy = c->yperso;
+//	ManageHero(g->cells, c->xperso, c->yperso);
+//	g->cells[c->xperso][c->yperso].perso = false;
+//	switch (move)
+//	{
+//	case 'z':
+//		posx -= 1;
+//		break;
+//	case 'q':
+//		posy -= 1;
+//		break;
+//	case 's':
+//		posx += 1;
+//		break;
+//	case 'd':
+//		posy += 1;
+//		break;
+//	}
+//
+//	if (posx >= g->rowCount || posy >= g->colCount || posx < 0 || posy < 0)
+//		return;
+//
+//	c->xperso = posx;
+//	c->yperso = posy;
+//	posx = c->xperso;
+//	posy = c->yperso;
+//
+//	g->cells[c->xperso][c->yperso].perso = true;
+//}
+
+
+
+void PlayGame(Grid* g, Cell* c)
 {
 	Difficulty(g);
 	DisplayGrid(g);
+
+
+
+
+
+
+
+
+	/*while (true)
+	{
+		Move(g, c);
+		DisplayGrid(g);
+	}*/
+
+
+
+
+
+
+
+
+
+
 	FirstChooseCell(g);
 	bool PlayAgain;
 	while (g->CellReveal > -1 && g->CellReveal < ((g->colCount) * (g->rowCount) - g->CountMines))
@@ -70,7 +130,7 @@ void PlayGame(Grid* g)
 		{
 			system("cls");
 			Free(g);
-			PlayGame(g);
+			PlayGame(g, c);
 		}
 		return;
 	}
@@ -87,7 +147,7 @@ void PlayGame(Grid* g)
 	std::cout << "Veux tu rejouer ?" << std::endl;
 	std::cin >> PlayAgain;
 	if (PlayAgain)
-		PlayGame(g);
+		PlayGame(g, c);
 }
 
 
@@ -96,7 +156,8 @@ int main()
 {
 	srand(time(NULL));
 	Grid g;
-	PlayGame(&g);
+	Cell c;
+	PlayGame(&g, &c);
 
 	return 0;
 }
