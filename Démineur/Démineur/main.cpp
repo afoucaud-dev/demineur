@@ -51,7 +51,7 @@ void Difficulty(Grid* g)
 }
 
 
-void PlayGame(Grid* g, Cell* c)
+void PlayGame(Grid* g)
 {
 	Difficulty(g);
 	DisplayGrid(g);
@@ -70,7 +70,7 @@ void PlayGame(Grid* g, Cell* c)
 		{
 			system("cls");
 			Free(g);
-			PlayGame(g, c);
+			PlayGame(g);
 		}
 		return;
 	}
@@ -87,7 +87,7 @@ void PlayGame(Grid* g, Cell* c)
 	std::cout << "Veux tu rejouer ?" << std::endl;
 	std::cin >> PlayAgain;
 	if (PlayAgain)
-		PlayGame(g, c);
+		PlayGame(g);
 }
 
 
@@ -96,8 +96,7 @@ int main()
 {
 	srand(time(NULL));
 	Grid g;
-	Cell c;
-	PlayGame(&g, &c);
+	PlayGame(&g);
 
 	return 0;
 }
